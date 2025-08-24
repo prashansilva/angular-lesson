@@ -1,0 +1,15 @@
+<!-- Normal List View -->
+<div *ngIf="!isButton; else buttonView" class="card-container">
+  <div class="category-card" (click)="selectCategory(category)">
+    <p>{{ category.name }}</p>
+  </div>
+</div>
+
+<!-- Slide View (shown when isScrollView is true) -->
+<ng-template #buttonView>
+  <button class="category-button"
+    (click)="selectCategory(category)"
+    [class.active]="category.name === selectedCategory">
+    {{ category.name }}
+  </button>
+</ng-template>

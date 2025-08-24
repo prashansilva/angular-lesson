@@ -1,0 +1,25 @@
+<!-- Normal List View -->
+<div *ngIf="!isScrollView; else slideView">
+  <h4>Category List</h4>
+  <div class="category-grid">
+    <app-category
+      *ngFor="let category of categories"
+      [isButton]="false"
+      (categorySelected)="onSelectCategory($event)"
+      [category]="category">
+    </app-category>
+  </div>
+</div>
+
+<!-- Slide View (shown when isScrollView is true) -->
+<ng-template #slideView>
+  <div class="category-slider">
+    <app-category
+      *ngFor="let category of categories"
+      [isButton]="true"
+      [selectedCategory]="selectedCategory"
+      (categorySelected)="onSelectCategory($event)"
+      [category]="category">
+    </app-category>
+  </div>
+</ng-template>

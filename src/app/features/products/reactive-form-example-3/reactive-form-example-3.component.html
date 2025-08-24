@@ -1,0 +1,48 @@
+<h2>Profile Form (FormBuilder)</h2>
+<form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+
+  <label>First Name:</label>
+  <input formControlName="firstName">
+  <app-app-error-message [control]="profileForm.get('firstName')"></app-app-error-message>
+
+  <label>Last Name:</label>
+  <input formControlName="lastName">
+  <app-app-error-message [control]="profileForm.get('lastName')"></app-app-error-message>
+
+  <label>Email:</label>
+  <input formControlName="email">
+  <app-app-error-message [control]="profileForm.get('email')"></app-app-error-message>
+
+  <div formGroupName="address">
+    <h4>Address</h4>
+    <input formControlName="street" placeholder="Street">
+    <input formControlName="city" placeholder="City">
+    <input formControlName="country" placeholder="Country">
+  </div>
+
+  <div formArrayName="skills">
+    <h4>Skills</h4>
+    <div *ngFor="let skill of skills.controls; let i = index" [formGroupName]="i">
+      <input formControlName="name" placeholder="Skill Name">
+      <div *ngIf="skill.get('name')?.invalid && skill.get('name')?.touched">Name is required</div>
+
+      <input type="number" formControlName="experience" placeholder="Experience (years)">
+      <div *ngIf="skill.get('experience')?.invalid && skill.get('experience')?.touched">
+        Experience must be ≥ 0
+      </div>
+
+      <input type="number" formControlName="rating" placeholder="Rating (1-5)">
+      <div *ngIf="skill.get('rating')?.invalid && skill.get('rating')?.touched">
+        Rating must be between 1 and 5
+      </div>
+
+      <button type="button" (click)="removeSkill(i)">Remove Skill</button>
+      <hr>
+    </div>
+    <button type="button" (click)="addSkill()">Add Skill</button>
+  </div>
+
+  <button type="submit">Submit</button>
+</form>
+
+<pre>{{ profileForm.value | json }}</pre>

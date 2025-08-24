@@ -1,0 +1,328 @@
+<!--<form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="product-form">-->
+
+<!--  <div class="form-group">-->
+<!--    <label for="title">Title:</label>-->
+<!--    <input id="title" formControlName="title" placeholder="Enter product title" />-->
+<!--    <div class="error" *ngIf="productForm.get('title')?.invalid && productForm.get('title')?.touched">-->
+<!--      Title is required (min 3 chars).-->
+<!--    </div>-->
+<!--  </div>-->
+
+<!--  <div class="form-group">-->
+<!--    <label for="price">Price:</label>-->
+<!--    <input id="price" type="number" formControlName="price" placeholder="Enter price" />-->
+<!--    <div class="error" *ngIf="productForm.get('price')?.invalid && productForm.get('price')?.touched">-->
+<!--      Price is required and must be ≥ 0.-->
+<!--    </div>-->
+<!--  </div>-->
+
+<!--  <div class="form-group">-->
+<!--    <label for="description">Description:</label>-->
+<!--    <textarea id="description" formControlName="description" placeholder="Enter product description"></textarea>-->
+<!--  </div>-->
+
+<!--  <div class="form-group">-->
+<!--    <label for="category">Category:</label>-->
+<!--    <input id="category" formControlName="category" placeholder="Enter category" />-->
+<!--    <div class="error" *ngIf="productForm.get('category')?.invalid && productForm.get('category')?.touched">-->
+<!--      Category is required.-->
+<!--    </div>-->
+<!--  </div>-->
+
+<!--  <button type="submit" [disabled]="productForm.invalid" class="btn-submit">-->
+<!--    {{ product ? 'Update Product' : 'Add Product' }}-->
+<!--  </button>-->
+
+<!--</form>-->
+
+
+<!-- app.component.html -->
+<form #userForm="ngForm" (ngSubmit)="onSubmit(userForm)">
+  <div>
+    <label>Name:</label>
+    <input type="text" name="name" [(ngModel)]="user.name" required minlength="3" #nameCtrl="ngModel" />
+
+    <!-- Single field multiple error messages -->
+    <div *ngIf="nameCtrl.invalid && nameCtrl.touched" class="error">
+      <small *ngIf="nameCtrl.errors?.['required']">Name is required</small>
+      <small *ngIf="nameCtrl.errors?.['minlength']">Name must be at least 3 characters</small>
+    </div>
+  </div>
+
+  <div>
+    <label>Email:</label>
+    <input type="email" name="email" [(ngModel)]="user.email" required email #emailCtrl="ngModel" />
+
+    <div *ngIf="emailCtrl.invalid && emailCtrl.touched" class="error">
+      <small *ngIf="emailCtrl.errors?.['required']">Email is required</small>
+      <small *ngIf="emailCtrl.errors?.['email']">Enter a valid email</small>
+    </div>
+  </div>
+
+  <button type="submit" [disabled]="userForm.invalid">Submit</button>
+</form>
+
+
+<!--<p>{{ user.name }}</p>-->
+
+<!-- my-form.component.html -->
+<form #myForm="ngForm" (ngSubmit)="onSubmit(myForm)">
+
+  <!-- PERSONAL GROUP -->
+  <div ngModelGroup="personal" #personalGroup="ngModelGroup">
+    <h3>Personal Information</h3>
+    <div>
+      <label>First Name</label>
+      <input name="firstName" [(ngModel)]="formData.personal.firstName" required />
+      <div *ngIf="personalGroup.control.get('firstName')?.invalid && personalGroup.control.get('firstName')?.touched">
+        First Name is required
+      </div>
+    </div>
+
+    <div>
+      <label>Last Name</label>
+      <input name="lastName" [(ngModel)]="formData.personal.lastName" required />
+      <div *ngIf="personalGroup.control.get('lastName')?.invalid && personalGroup.control.get('lastName')?.touched">
+        Last Name is required
+      </div>
+    </div>
+
+    <div>
+      <label>Email</label>
+      <input name="email" [(ngModel)]="formData.personal.email" required email />
+      <div *ngIf="personalGroup.control.get('email')?.errors?.['required'] && personalGroup.control.get('email')?.touched">
+        Email is required
+      </div>
+      <div *ngIf="personalGroup.control.get('email')?.errors?.['email'] && personalGroup.control.get('email')?.touched">
+        Email is invalid
+      </div>
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- ADDRESS GROUP -->
+  <div ngModelGroup="address" #addressGroup="ngModelGroup">
+    <h3>Address</h3>
+    <div>
+      <label>Street</label>
+      <input name="street" [(ngModel)]="formData.address.street" required />
+      <div *ngIf="addressGroup.control.get('street')?.invalid && addressGroup.control.get('street')?.touched">
+        Street is required
+      </div>
+    </div>
+
+    <div>
+      <label>City</label>
+      <input name="city" [(ngModel)]="formData.address.city" required />
+      <div *ngIf="addressGroup.control.get('city')?.invalid && addressGroup.control.get('city')?.touched">
+        City is required
+      </div>
+    </div>
+
+    <div>
+      <label>Zip</label>
+      <input name="zip" [(ngModel)]="formData.address.zip" required pattern="^[0-9]{5}$" />
+      <div *ngIf="addressGroup.control.get('zip')?.errors?.['required'] && addressGroup.control.get('zip')?.touched">
+        Zip is required
+      </div>
+      <div *ngIf="addressGroup.control.get('zip')?.errors?.['pattern'] && addressGroup.control.get('zip')?.touched">
+        Zip must be 5 digits
+      </div>
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- ITEMS LIST -->
+  <div>
+    <h3>Items</h3>
+    <div *ngFor="let item of formData.items; let i = index" ngModelGroup="item{{i}}" #itemGroup="ngModelGroup">
+      <label>Item Name</label>
+      <input name="name{{i}}" [(ngModel)]="item.name" required />
+      <div *ngIf="itemGroup.control.get('name' + i)?.invalid && itemGroup.control.get('name' + i)?.touched">
+        Item name is required
+      </div>
+
+      <label>Quantity</label>
+      <input type="number" name="quantity{{i}}" [(ngModel)]="item.quantity" required min="1" />
+      <div *ngIf="itemGroup.control.get('quantity' + i)?.errors?.['required'] && itemGroup.control.get('quantity' + i)?.touched">
+        Quantity is required
+      </div>
+      <div *ngIf="itemGroup.control.get('quantity' + i)?.errors?.['min'] && itemGroup.control.get('quantity' + i)?.touched">
+        Quantity must be at least 1
+      </div>
+
+      <button type="button" (click)="removeItem(i)" *ngIf="formData.items.length > 1">Remove</button>
+      <hr />
+    </div>
+
+    <button type="button" (click)="addItem()">Add Item</button>
+  </div>
+
+  <hr />
+
+  <button type="submit" [disabled]="myForm.invalid">Submit</button>
+
+</form>
+
+<form #myForm="ngForm" (ngSubmit)="onSubmit(myForm)">
+
+  <!-- PERSONAL GROUP -->
+  <div ngModelGroup="personal">
+    <h3>Personal Information</h3>
+
+    <div>
+      <label>First Name</label>
+      <input name="firstName" [(ngModel)]="formData.personal.firstName" required />
+      <div
+        *ngIf="
+          myForm.controls['personal']?.get('firstName')?.invalid &&
+          myForm.controls['personal']?.get('firstName')?.touched
+        "
+      >
+        First Name is required
+      </div>
+    </div>
+
+    <div>
+      <label>Last Name</label>
+      <input name="lastName" [(ngModel)]="formData.personal.lastName" required />
+      <div
+        *ngIf="
+          myForm.controls['personal']?.get('lastName')?.invalid &&
+          myForm.controls['personal']?.get('lastName')?.touched
+        "
+      >
+        Last Name is required
+      </div>
+    </div>
+
+    <div>
+      <label>Email</label>
+      <input name="email" [(ngModel)]="formData.personal.email" required email />
+      <div
+        *ngIf="
+          myForm.controls['personal']?.get('email')?.errors?.['required'] &&
+          myForm.controls['personal']?.get('email')?.touched
+        "
+      >
+        Email is required
+      </div>
+      <div
+        *ngIf="
+          myForm.controls['personal']?.get('email')?.errors?.['email'] &&
+          myForm.controls['personal']?.get('email')?.touched
+        "
+      >
+        Email is invalid
+      </div>
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- ADDRESS GROUP -->
+  <div ngModelGroup="address">
+    <h3>Address</h3>
+
+    <div>
+      <label>Street</label>
+      <input name="street" [(ngModel)]="formData.address.street" required />
+      <div
+        *ngIf="
+          myForm.controls['address']?.get('street')?.invalid &&
+          myForm.controls['address']?.get('street')?.touched
+        "
+      >
+        Street is required
+      </div>
+    </div>
+
+    <div>
+      <label>City</label>
+      <input name="city" [(ngModel)]="formData.address.city" required />
+      <div
+        *ngIf="
+          myForm.controls['address']?.get('city')?.invalid &&
+          myForm.controls['address']?.get('city')?.touched
+        "
+      >
+        City is required
+      </div>
+    </div>
+
+    <div>
+      <label>Zip</label>
+      <input name="zip" [(ngModel)]="formData.address.zip" required pattern="^[0-9]{5}$" />
+      <div
+        *ngIf="
+          myForm.controls['address']?.get('zip')?.errors?.['required'] &&
+          myForm.controls['address']?.get('zip')?.touched
+        "
+      >
+        Zip is required
+      </div>
+      <div
+        *ngIf="
+          myForm.controls['address']?.get('zip')?.errors?.['pattern'] &&
+          myForm.controls['address']?.get('zip')?.touched
+        "
+      >
+        Zip must be 5 digits
+      </div>
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- ITEMS LIST -->
+  <div>
+    <h3>Items</h3>
+    <div *ngFor="let item of formData.items; let i = index" ngModelGroup="item{{ i }}">
+      <label>Item Name</label>
+      <input name="name{{ i }}" [(ngModel)]="item.name" required />
+      <div
+        *ngIf="
+          myForm.controls['name' + i]?.invalid &&
+          myForm.controls['name' + i]?.touched
+        "
+      >
+        Item name is required
+      </div>
+
+      <label>Quantity</label>
+      <input type="number" name="quantity{{ i }}" [(ngModel)]="item.quantity" required min="1" />
+      <div
+        *ngIf="
+          myForm.controls['quantity' + i]?.errors?.['required'] &&
+          myForm.controls['quantity' + i]?.touched
+        "
+      >
+        Quantity is required
+      </div>
+      <div
+        *ngIf="
+          myForm.controls['quantity' + i]?.errors?.['min'] &&
+          myForm.controls['quantity' + i]?.touched
+        "
+      >
+        Quantity must be at least 1
+      </div>
+
+      <button type="button" (click)="removeItem(i)" *ngIf="formData.items.length > 1">
+        Remove
+      </button>
+      <hr />
+    </div>
+
+    <button type="button" (click)="addItem()">Add Item</button>
+  </div>
+
+  <hr />
+
+  <button type="submit" [disabled]="myForm.invalid">Submit</button>
+</form>
+
+
+

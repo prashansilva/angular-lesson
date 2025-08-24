@@ -1,0 +1,28 @@
+<div class="layout-container">
+  <nav class="sidenav">
+    <div class="logo">🛍️ ShopClark</div>
+    <ul>
+      <li>
+        <a routerLink="/home" routerLinkActive="active">
+          <span class="icon">🏠</span>
+          <span class="label">Home</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/products" routerLinkActive="active">
+          <span class="icon">🛒</span>
+          <span class="label">Products</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/cart" routerLinkActive="active">
+          <span class="icon">🛍️</span>
+          <span class="label">Cart</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

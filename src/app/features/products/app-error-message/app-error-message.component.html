@@ -1,0 +1,15 @@
+<div class="error" *ngIf="control && control.invalid && (control.dirty || control.touched)">
+  <div *ngIf="control.errors?.['required']">This field is required.</div>
+  <div *ngIf="control.errors?.['minlength']">
+    Minimum length is {{ control.errors?.['minlength']?.requiredLength }} characters.
+  </div>
+  <div *ngIf="control.errors?.['email']">Invalid email address.</div>
+  <div *ngIf="control.errors?.['min']">
+    Value must be ≥ {{ control.errors?.['min']?.min }}.
+  </div>
+  <div *ngIf="control.errors?.['max']">
+    Value must be ≤ {{ control.errors?.['max']?.max }}.
+  </div>
+  <div *ngIf="control.errors?.['invalidRating']">Rating must be between 1 and 5.</div>
+</div>
+<p>{{ control?.errors | json}}</p>

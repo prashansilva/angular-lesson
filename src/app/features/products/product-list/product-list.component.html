@@ -1,0 +1,40 @@
+<app-category-list [categories]="categories" [isScrollView]="true" (categorySelected)="selectCategory($event)" [selectedCategory]="selectedCategory"></app-category-list>
+
+<div class="search-section">
+  <div class="search-container">
+    <input
+      type="text"
+      placeholder="Search products..."
+      [formControl]="searchControl"
+      class="search-input"
+    />
+  </div>
+  <a [routerLink]="['/products/add']" class="add-button">Add New Product</a>
+</div>
+
+<div class="products-grid">
+  <div class="product-card" *ngFor="let product of filteredProducts">
+    <a [routerLink]="['/products', product.id]" class="image-wrapper">
+      <img [src]="product.thumbnail" [alt]="product.title" />
+    </a>
+
+    <div class="product-info">
+      <a [routerLink]="['/products', product.id]" class="product-title">
+        {{ product.title }}
+      </a>
+      <p class="product-description">{{ product.description }}</p>
+
+      <div class="price-section">
+        <span class="price">${{ product.price.toFixed(2) }}</span>
+        <span class="discount" *ngIf="product.discountPercentage > 0">
+          -{{ product.discountPercentage }}%
+        </span>
+      </div>
+
+      <button class="add-to-cart-btn" (click)="addToCart(product, $event)">
+        🛒 Add to Cart
+      </button>
+    </div>
+  </div>
+</div>
+
